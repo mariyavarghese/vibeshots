@@ -1,8 +1,10 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:go_router/go_router.dart';
 import '../bloc/auth_bloc.dart';
+import '../bloc/auth_event.dart';
 import '../bloc/auth_state.dart';
-import '../../domain/entities/auth_event.dart';
+
 
 import 'dart:ui';
 
@@ -187,11 +189,18 @@ class _LoginFormState extends State<LoginForm> {
 
                       Row(
                         mainAxisAlignment: MainAxisAlignment.center,
-                        children: const [
-                          Text("Don't have an account? ",
+                        children: [
+                          const Text("Don't have an account? ",
                               style: TextStyle(color: Colors.white70)),
-                          Text("Sign up",
-                              style: TextStyle(color: Colors.cyanAccent)),
+                          GestureDetector(
+                            onTap: () {
+                              context.push('/register');
+                            },
+                            child: const Text(
+                              "Sign up",
+                              style: TextStyle(color: Colors.cyanAccent),
+                            ),
+                          ),
                         ],
                       ),
                     ],

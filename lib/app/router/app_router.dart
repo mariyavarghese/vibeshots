@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:go_router/go_router.dart';
 import '../../features/auth/presentation/pages/login.dart';
+import '../../features/auth/presentation/pages/sign_up.dart';
 import '../../features/home/presentation/home.dart';
 import '../../features/home/presentation/pages/main_screen.dart';
 import '../../features/feed/presentation/pages/feed_page.dart';
@@ -17,6 +18,10 @@ final router = GoRouter(
       path: '/login',
       parentNavigatorKey: _rootNavigatorKey,
       builder: (context, state) => const LoginPage(),
+    ),
+    GoRoute(
+      path: '/register',
+      builder: (context, state) => const SignUp(),
     ),
     ShellRoute(
       navigatorKey: _shellNavigatorKey,
